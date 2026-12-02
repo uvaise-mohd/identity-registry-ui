@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Employee record · Identity Registry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F5F7}
+a{color:#4338CA;text-decoration:none}a:hover{color:#3730A3}
+.card{background:#FFFFFF;border:1px solid #E6E8EC;border-radius:16px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 6px 20px rgba(16,24,40,.04);padding:20px 22px;display:flex;flex-direction:column;gap:16px}
+.btn{height:40px;padding:0 14px;border:1px solid #D0D5DD;border-radius:10px;background:#FFFFFF;font:600 14px Geist,sans-serif;color:#101828;display:inline-flex;align-items:center;gap:8px;cursor:pointer;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.bp{background:#4338CA;border-color:#4338CA;color:#FFFFFF}
+.mono{font-family:'Geist Mono',monospace}
+</style>
+<style>
+body{margin:0}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl-Profile">
+
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; font-family: Geist, Inter, system-ui, sans-serif; color: #101828; background: #F4F5F7; position: relative">
+<div style="flex: 1 1 264px; display: flex"><template data-sc="import" name="Sidebar" active="employees" hint-size="264px,100%"></template></div>
+
+<main style="flex: 999 1 560px; min-width: 0; padding: 22px 32px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+  <nav aria-label="Breadcrumb" style="font-size: 13px; color: #667085; display: flex; gap: 8px; align-items: center"><a href="employees.html" style="font-weight: 500">Employees</a><span>/</span><span style="color: #344054">Anna Keller</span></nav>
+
+  <header style="border-radius: 18px; background: #0A0E1A; color: #E4E8F0; padding: 24px 26px; display: flex; flex-direction: column; gap: 22px; box-shadow: 0 12px 32px rgba(10,14,26,.18)">
+    <div style="display: flex; flex-wrap: wrap; gap: 18px; align-items: center; justify-content: space-between">
+      <div style="display: flex; align-items: center; gap: 18px">
+        <div style="position: relative">
+          <div style="width: 72px; height: 72px; border-radius: 20px; background: #4338CA; color: #FFFFFF; font-weight: 600; font-size: 24px; display: flex; align-items: center; justify-content: center; box-shadow: inset 0 0 0 1px rgba(255,255,255,.2)">AK</div>
+          <span title="Identity verified" style="position: absolute; right: -6px; bottom: -6px; width: 26px; height: 26px; border-radius: 50%; background: #12B76A; border: 3px solid #0A0E1A; display: flex; align-items: center; justify-content: center"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px">
+            <h1 style="margin: 0; font-size: 26px; font-weight: 600; color: #FFFFFF; letter-spacing: -0.02em">Anna Keller</h1>
+            <span style="{{statusStyle}}"><span style="{{statusDot}}"></span>{{statusLabel}}</span>
+          </div>
+          <span style="font-size: 14px; color: #A3ACBD">Treasury analyst · anna.keller@institution.ch</span>
+        </div>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 10px">
+        <button style="height: 40px; padding: 0 14px; border-radius: 10px; border: 1px solid #2B3450; background: #141A2E; color: #FFFFFF; font: 600 14px Geist, sans-serif; display: flex; align-items: center; gap: 8px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"></path></svg>Edit record</button>
+        <button onClick="{{primary}}" style="{{primaryStyle}}">{{primaryLabel}}</button>
+      </div>
+    </div>
+    <dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: #1F2638; border-radius: 12px; overflow: hidden">
+      <template data-sc="for" list="{{facts}}" as="f" hint-placeholder-count="5">
+        <div style="background: #0F1426; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px"><dt style="font-size: 12px; color: #8590A3">{{f.k}}</dt><dd style="margin: 0; font-size: 14px; font-weight: 600; color: #FFFFFF">{{f.v}}</dd></div>
+      </template>
+    </dl>
+  </header>
+
+  <div role="tablist" style="display: flex; gap: 4px; border-bottom: 1px solid #E4E7EC; overflow-x: auto">
+    <template data-sc="for" list="{{tabs}}" as="t" hint-placeholder-count="4"><button role="tab" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}</button></template>
+  </div>
+
+  <template data-sc="if" value="{{tOverview}}" hint-placeholder-val="{{ true }}">
+    <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+      <div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 20px">
+        <section class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-size: 16px; font-weight: 600">Personal information</h2><span style="font-size: 12px; color: #667085">Verified against ID card on 15 Mar 2025</span></div>
+          <dl style="margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 18px 24px">
+            <template data-sc="for" list="{{info}}" as="i" hint-placeholder-count="9"><div style="display: flex; flex-direction: column; gap: 4px"><dt style="font-size: 12px; color: #667085">{{i.k}}</dt><dd style="margin: 0; font-size: 14px; font-weight: 500">{{i.v}}</dd></div></template>
+          </dl>
+        </section>
+        <section class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-size: 16px; font-weight: 600">Identity credentials</h2><button onClick="{{goBio}}" style="border: 0; background: none; font: 600 13px Geist, sans-serif; color: #4338CA; cursor: pointer; min-height: 32px">Manage</button></div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
+            <template data-sc="for" list="{{creds}}" as="c" hint-placeholder-count="4">
+              <div style="border: 1px solid #EAECF0; border-radius: 12px; padding: 14px; display: flex; gap: 12px; align-items: center">
+                <span style="flex: none; width: 40px; height: 40px; border-radius: 12px; background: #EEF0FF; color: #3730A3; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="{{c.d}}"></path></svg></span>
+                <span style="display: flex; flex-direction: column; gap: 2px; min-width: 0"><span style="font-size: 14px; font-weight: 600">{{c.name}}</span><span style="font-size: 12px; color: #667085">{{c.meta}}</span></span>
+              </div>
+            </template>
+          </div>
+        </section>
+      </div>
+      <aside class="card" style="flex: 1 1 320px">
+        <div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-size: 16px; font-weight: 600">Latest changes</h2><button onClick="{{goHist}}" style="border: 0; background: none; font: 600 13px Geist, sans-serif; color: #4338CA; cursor: pointer; min-height: 32px">Full history</button></div>
+        <ol style="margin: 0; padding: 0; list-style: none">
+          <template data-sc="for" list="{{recent}}" as="h" hint-placeholder-count="4">
+            <li style="display: flex; gap: 12px"><div style="display: flex; flex-direction: column; align-items: center"><span style="{{h.dot}}"></span><span style="flex: 1; width: 2px; background: #EAECF0"></span></div>
+              <div style="display: flex; flex-direction: column; gap: 3px; padding-bottom: 18px"><span style="font-size: 14px; font-weight: 600">{{h.what}}</span><span style="font-size: 13px; color: #475467">{{h.detail}}</span><span style="font-size: 12px; color: #667085">{{h.who}} · {{h.when}}</span></div></li>
+          </template>
+        </ol>
+      </aside>
+    </div>
+  </template>
+
+  <template data-sc="if" value="{{tBio}}" hint-placeholder-val="{{ false }}">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px">
+      <template data-sc="for" list="{{bio}}" as="b" hint-placeholder-count="3">
+        <section class="card">
+          <div style="display: flex; justify-content: space-between; align-items: center"><span style="font-size: 15px; font-weight: 600">{{b.name}}</span><span style="display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0 9px; border-radius: 999px; background: #ECFDF3; color: #067647; font-size: 12px; font-weight: 600">Enrolled</span></div>
+          <div style="height: 120px; border-radius: 12px; background: #0A0E1A; display: flex; align-items: center; justify-content: center; color: #8098F9"><svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="{{b.d}}"></path></svg></div>
+          <dl style="margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; font-size: 13px">
+            <div><dt style="color: #667085">Quality</dt><dd style="margin: 2px 0 0; font-weight: 600">{{b.q}}</dd></div>
+            <div><dt style="color: #667085">Captured</dt><dd style="margin: 2px 0 0; font-weight: 600">{{b.date}}</dd></div>
+            <div><dt style="color: #667085">SDK</dt><dd style="margin: 2px 0 0; font-weight: 600">{{b.sdk}}</dd></div>
+            <div><dt style="color: #667085">Template ref</dt><dd class="mono" style="margin: 2px 0 0; font-size: 12px">{{b.ref}}</dd></div>
+          </dl>
+          <div style="display: flex; gap: 8px"><button class="btn" style="flex: 1; justify-content: center">Re-enrol</button><button class="btn" style="flex: 1; justify-content: center; color: #B42318">Remove</button></div>
+        </section>
+      </template>
+    </div>
+  </template>
+
+  <template data-sc="if" value="{{tTok}}" hint-placeholder-val="{{ false }}">
+    <section class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px"><h2 style="margin: 0; font-size: 16px; font-weight: 600">One-time tokens</h2><a href="tokens.html" class="btn bp">Issue new token</a></div>
+      <div style="overflow-x: auto"><table style="width: 100%; min-width: 620px; border-collapse: collapse; font-size: 14px">
+        <thead><tr style="text-align: left; font-size: 12px; color: #475467"><th style="padding: 10px 0; font-weight: 600; border-bottom: 1px solid #EAECF0">Token</th><th style="padding: 10px; font-weight: 600; border-bottom: 1px solid #EAECF0">Type</th><th style="padding: 10px; font-weight: 600; border-bottom: 1px solid #EAECF0">Issued by</th><th style="padding: 10px; font-weight: 600; border-bottom: 1px solid #EAECF0">Validity</th><th style="padding: 10px 0; font-weight: 600; border-bottom: 1px solid #EAECF0">State</th></tr></thead>
+        <tbody><template data-sc="for" list="{{tokens}}" as="t" hint-placeholder-count="3"><tr><td class="mono" style="padding: 13px 0; font-size: 13px; border-bottom: 1px solid #EAECF0">{{t.id}}</td><td style="padding: 13px 10px; border-bottom: 1px solid #EAECF0">{{t.type}}</td><td style="padding: 13px 10px; color: #475467; border-bottom: 1px solid #EAECF0">{{t.by}}</td><td style="padding: 13px 10px; color: #475467; border-bottom: 1px solid #EAECF0">{{t.valid}}</td><td style="padding: 13px 0; border-bottom: 1px solid #EAECF0"><span style="{{t.style}}">{{t.state}}</span></td></tr></template></tbody>
+      </table></div>
+    </section>
+  </template>
+
+  <template data-sc="if" value="{{tHist}}" hint-placeholder-val="{{ false }}">
+    <section class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-size: 16px; font-weight: 600">Registration and modification history</h2><a href="history.html" style="font-size: 13px; font-weight: 600">Open in audit log</a></div>
+      <ol style="margin: 0; padding: 0; list-style: none">
+        <template data-sc="for" list="{{history}}" as="h" hint-placeholder-count="7">
+          <li style="display: flex; gap: 14px"><div style="display: flex; flex-direction: column; align-items: center"><span style="{{h.dot}}"></span><span style="flex: 1; width: 2px; background: #EAECF0"></span></div>
+            <div style="flex: 1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; padding-bottom: 20px"><span style="display: flex; flex-direction: column; gap: 3px"><span style="font-size: 14px; font-weight: 600">{{h.what}}</span><span style="font-size: 13px; color: #475467">{{h.detail}}</span></span><span style="font-size: 12px; color: #667085">{{h.who}} · {{h.when}}</span></div></li>
+        </template>
+      </ol>
+    </section>
+  </template>
+</main>
+
+<template data-sc="if" value="{{modal}}" hint-placeholder-val="{{ false }}">
+  <div style="position: absolute; inset: 0; background: rgba(10,14,26,.55); display: flex; align-items: flex-start; justify-content: center; padding: 140px 24px 24px">
+    <div role="dialog" aria-modal="true" aria-labelledby="dlg" style="width: 100%; max-width: 460px; background: #FFFFFF; border-radius: 18px; padding: 24px; box-shadow: 0 24px 64px rgba(10,14,26,.35); display: flex; flex-direction: column; gap: 16px">
+      <span style="width: 44px; height: 44px; border-radius: 12px; background: #FEF3F2; color: #B42318; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"></path></svg></span>
+      <h2 id="dlg" style="margin: 0; font-size: 18px; font-weight: 600">Deactivate Anna Keller?</h2>
+      <p style="margin: 0; font-size: 14px; line-height: 1.55; color: #475467">Her active token is revoked and biometric verification stops at once. The record and its history are kept for audit.</p>
+      <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; font-weight: 600; color: #344054">Reason<select style="height: 44px; padding: 0 12px; border: 1px solid #D0D5DD; border-radius: 10px; font: 14px Geist, sans-serif; color: #101828; background: #FFFFFF"><option>Left the institution</option><option>Extended leave</option><option>Security concern</option></select></label>
+      <div style="display: flex; gap: 10px; justify-content: flex-end"><button class="btn" onClick="{{cancel}}">Cancel</button><button onClick="{{confirm}}" style="height: 40px; padding: 0 16px; border: 0; border-radius: 10px; background: #D92D20; color: #FFFFFF; font: 600 14px Geist, sans-serif; cursor: pointer">Deactivate</button></div>
+    </div>
+  </div>
+</template>
+</div>
+</template>
+<template id="tpl-Sidebar">
+
+<aside style="width: 100%; min-height: 100vh; height: 100%; box-sizing: border-box; background: #0A0E1A; color: #A3ACBD; font-family: Geist, Inter, system-ui, sans-serif; padding: 22px 14px 18px; display: flex; flex-direction: column; gap: 22px">
+  <div style="display: flex; align-items: center; gap: 11px; padding: 0 8px">
+    <div style="width: 34px; height: 34px; border-radius: 10px; background: #4338CA; box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); display: flex; align-items: center; justify-content: center">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"></path><circle cx="12" cy="11" r="2.5"></circle></svg>
+    </div>
+    <div style="display: flex; flex-direction: column; line-height: 1.2">
+      <span style="font-weight: 600; font-size: 15px; color: #FFFFFF; letter-spacing: -0.01em">Identity Registry</span>
+      <span style="font-size: 12px; color: #8590A3">Admin console</span>
+    </div>
+  </div>
+
+  <button style="display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid #1F2638; background: #10162A; color: #E4E8F0; font: 500 13px Geist, sans-serif; cursor: pointer">
+    <span style="width: 8px; height: 8px; border-radius: 50%; background: #32D583; box-shadow: 0 0 0 3px rgba(50,213,131,.18)"></span>
+    <span style="flex: 1; text-align: left">Production · Zürich</span>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 10l5 5 5-5"></path></svg>
+  </button>
+
+  <nav aria-label="Main" style="display: flex; flex-direction: column; gap: 2px">
+    <template data-sc="for" list="{{groups}}" as="g" hint-placeholder-count="2">
+      <span style="font-size: 11px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: #8590A3; padding: 14px 12px 6px">{{g.label}}</span>
+      <template data-sc="for" list="{{g.items}}" as="n" hint-placeholder-count="4">
+        <a href="{{n.href}}" style="{{n.style}}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.d}}"></path></svg>
+          <span style="flex: 1">{{n.label}}</span>
+          <template data-sc="if" value="{{n.hasBadge}}" hint-placeholder-val="{{ false }}"><span style="min-width: 22px; height: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 999px; background: #262F4D; color: #C7CEFF; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{n.badge}}</span></template>
+        </a>
+      </template>
+    </template>
+  </nav>
+
+  <div style="margin-top: auto; display: flex; flex-direction: column; gap: 12px">
+    <div style="border: 1px solid #1F2638; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 8px; background: #0E1324">
+      <div style="display: flex; align-items: center; gap: 8px; color: #E4E8F0; font-size: 13px; font-weight: 600">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A5B4FC" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"></path><path d="M9 12l2 2 4-4"></path></svg>Compliance status
+      </div>
+      <span style="font-size: 12px; line-height: 1.5; color: #A3ACBD">Audit log sealed daily. Last integrity check passed 06:00.</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px; padding: 8px">
+      <div style="width: 34px; height: 34px; border-radius: 50%; background: #4338CA; color: #FFFFFF; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center">LF</div>
+      <div style="display: flex; flex-direction: column; flex: 1; min-width: 0; line-height: 1.3">
+        <span style="font-size: 13px; color: #FFFFFF; font-weight: 600">Lukas Frei</span>
+        <span style="font-size: 12px; color: #8590A3">Super admin</span>
+      </div>
+      <a href="login.html" aria-label="Sign out" style="width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #A3ACBD"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 17l5-5-5-5M20 12H9M12 21H5a2 2 0 01-2-2V5a2 2 0 012-2h7"></path></svg></a>
+    </div>
+  </div>
+</aside>
+</template>
+<script src="runtime.js"></script>
+<script>window.__C['Sidebar'] = (function () {
+
+class Component extends DCLogic {
+  renderVals() {
+    const act = this.props.active ?? 'overview';
+    const mk = (key, label, href, d, badge) => {
+      const on = key === act;
+      return { label, href, d, badge: badge || '', hasBadge: !!badge,
+        style: 'display:flex;align-items:center;gap:11px;min-height:40px;padding:0 12px;border-radius:9px;font-size:14px;text-decoration:none;' + (on ? 'background:#1A2136;color:#FFFFFF;font-weight:600;box-shadow:inset 0 0 0 1px #262F4D' : 'color:#A3ACBD;font-weight:500') };
+    };
+    return {
+      groups: [
+        { label: 'Workspace', items: [
+          mk('overview', 'Overview', 'index.html', 'M3 13h8V3H3zM13 21h8v-8h-8zM13 3v6h8V3zM3 21h8v-4H3z'),
+          mk('employees', 'Employees', 'employees.html', 'M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM22 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8'),
+          mk('register', 'Registrations', 'register.html', 'M12 5v14M5 12h14', '37'),
+          mk('tokens', 'One-time tokens', 'tokens.html', 'M15 7a2 2 0 012 2M21 9a6 6 0 01-7.7 5.7L11 17H9v2H7v2H3v-3.6l6.3-6.3A6 6 0 1121 9z'),
+          mk('audit', 'Change history', 'history.html', 'M12 8v4l3 2M3.05 11a9 9 0 11.5 4M3 4v5h5')
+        ] },
+        { label: 'Platform', items: [
+          mk('api', 'API & integrations', 'api.html', 'M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14'),
+          mk('admins', 'Administrators', 'admins.html', 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z'),
+          mk('settings', 'Settings', '#', 'M12 15a3 3 0 100-6 3 3 0 000 6zM19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-2.9 1.2V21a2 2 0 11-4 0v-.1A1.7 1.7 0 004.6 19.4l-.1.1a2 2 0 11-2.8-2.8l.1-.1A1.7 1.7 0 003 14H3a2 2 0 110-4h.1A1.7 1.7 0 004.6 9 1.7 1.7 0 004.3 7.2l-.1-.1a2 2 0 112.8-2.8l.1.1A1.7 1.7 0 0010 3.1V3a2 2 0 114 0v.1a1.7 1.7 0 002.9 1.2l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z')
+        ] }
+      ]
+    };
+  }
+}
+
+return Component;
+})();</script>
+<script>window.__C['Profile'] = (function () {
+
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { active: true, tab: 'Overview', modal: false }; }
+  renderVals() {
+    const a = this.state.active, tab = this.state.tab;
+    const pill = (bg, fg) => 'display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:600;background:' + bg + ';color:' + fg;
+    const dot = (c) => 'width:10px;height:10px;border-radius:50%;margin-top:5px;flex:none;box-shadow:0 0 0 3px #FFFFFF,0 0 0 4px #EAECF0;background:' + c;
+    const history = [
+      { what: 'Token issued', detail: 'One-time passcode, valid 14 days', who: 'Lukas Frei', when: '2 Dec 2026, 14:22', dot: dot('#4338CA') },
+      { what: 'Fingerprint re-enrolled', detail: 'Left index · quality 0.89', who: 'Marta Rossi', when: '28 Nov 2026, 10:14', dot: dot('#12B76A') },
+      { what: 'Department changed', detail: 'Payments → Treasury', who: 'Lukas Frei', when: '12 Oct 2026, 09:03', dot: dot('#98A2B3') },
+      { what: 'Phone number updated', detail: '+41 79 ••• •• 12 → +41 78 ••• •• 40', who: 'Marta Rossi', when: '3 Sep 2026, 16:47', dot: dot('#98A2B3') },
+      { what: 'Biometrics enrolled', detail: 'Face and 2 fingerprints', who: 'Marta Rossi', when: '15 Mar 2025, 11:20', dot: dot('#12B76A') },
+      { what: 'Record created', detail: 'Registered via admin console', who: 'Lukas Frei', when: '15 Mar 2025, 11:02', dot: dot('#4338CA') }
+    ];
+    if (!a) history.unshift({ what: 'Account deactivated', detail: 'Reason: left the institution · token revoked', who: 'Lukas Frei', when: 'Just now', dot: dot('#D92D20') });
+    const tabs = ['Overview', 'Biometrics', 'Tokens', 'History'].map((l) => { const on = l === tab; return { label: l, pick: () => this.setState({ tab: l }),
+      style: 'height:44px;padding:0 14px;border:0;background:none;cursor:pointer;font:600 14px Geist,sans-serif;margin-bottom:-1px;' + (on ? 'color:#3730A3;border-bottom:2px solid #4338CA' : 'color:#475467;border-bottom:2px solid transparent') }; });
+    return {
+      tabs, history, recent: history.slice(0, 4), modal: this.state.modal,
+      tOverview: tab === 'Overview', tBio: tab === 'Biometrics', tTok: tab === 'Tokens', tHist: tab === 'History',
+      goBio: () => this.setState({ tab: 'Biometrics' }), goHist: () => this.setState({ tab: 'History' }),
+      statusLabel: a ? 'Active' : 'Deactivated',
+      statusStyle: a ? pill('rgba(50,213,131,.14)', '#6CE9A6') : pill('#1F2638', '#D0D5DD'),
+      statusDot: 'width:6px;height:6px;border-radius:50%;background:' + (a ? '#32D583' : '#98A2B3'),
+      primaryLabel: a ? 'Deactivate' : 'Reactivate',
+      primaryStyle: 'height:40px;padding:0 14px;border-radius:10px;font:600 14px Geist,sans-serif;cursor:pointer;' + (a ? 'border:1px solid #7A271A;background:#2A1215;color:#FDA29B' : 'border:1px solid #05603A;background:#0B2A1E;color:#6CE9A6'),
+      primary: () => a ? this.setState({ modal: true }) : this.setState({ active: true }),
+      cancel: () => this.setState({ modal: false }), confirm: () => this.setState({ modal: false, active: false }),
+      facts: [{ k: 'Employee ID', v: 'EMP-00412' }, { k: 'Department', v: 'Treasury' }, { k: 'Line manager', v: 'Sophie Laurent' }, { k: 'Employee since', v: '15 Mar 2025' }, { k: 'Access level', v: 'Elevated' }],
+      info: [
+        { k: 'First name', v: 'Anna' }, { k: 'Last name', v: 'Keller' }, { k: 'Date of birth', v: '9 Jun 1988' },
+        { k: 'Gender', v: 'Female' }, { k: 'Nationality', v: 'Swiss' }, { k: 'Mobile', v: '+41 78 ••• •• 40' },
+        { k: 'Work location', v: 'Zürich HQ' }, { k: 'ID document', v: 'ID card ••••7731' }, { k: 'Home address', v: 'Zürich, 8004' }
+      ],
+      creds: [
+        { name: 'Face template', meta: 'Quality 0.94', d: 'M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3M9 10h.01M15 10h.01M9.5 15a3.5 3.5 0 005 0' },
+        { name: 'Fingerprints', meta: '2 of 2 enrolled', d: 'M12 11v6M8 13a4 4 0 018 0v2M5 11a7 7 0 0114 0v4' },
+        { name: 'One-time token', meta: a ? 'Active · exp. 16 Dec' : 'Revoked', d: 'M15 7a2 2 0 012 2M21 9a6 6 0 01-7.7 5.7L11 17H9v2H7v2H3v-3.6l6.3-6.3A6 6 0 1121 9z' },
+        { name: 'Admin console', meta: 'No access', d: 'M3 13h8V3H3zM13 21h8v-8h-8zM13 3v6h8V3zM3 21h8v-4H3z' }
+      ],
+      bio: [
+        { name: 'Face template', q: '0.94', date: '15 Mar 2025', sdk: '[Face SDK]', ref: 'fc_8a21…e4c9', d: 'M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3M9 10h.01M15 10h.01M9.5 15a3.5 3.5 0 005 0' },
+        { name: 'Right index', q: '0.91', date: '15 Mar 2025', sdk: '[Fingerprint SDK]', ref: 'fp_31bd…07a2', d: 'M12 11v6M8 13a4 4 0 018 0v2M5 11a7 7 0 0114 0v4' },
+        { name: 'Left index', q: '0.89', date: '28 Nov 2026', sdk: '[Fingerprint SDK]', ref: 'fp_c90e…5b11', d: 'M12 11v6M8 13a4 4 0 018 0v2M5 11a7 7 0 0114 0v4' }
+      ],
+      tokens: [
+        { id: 'OTP-••••-2LMD', type: 'One-time passcode', by: 'Lukas Frei', valid: '2–16 Dec 2026', state: a ? 'Active' : 'Revoked', style: a ? pill('#EEF0FF', '#3730A3') : pill('#F2F4F7', '#344054') },
+        { id: 'OTP-••••-K8PQ', type: 'One-time passcode', by: 'Marta Rossi', valid: '4–18 Nov 2026', state: 'Used', style: pill('#F2F4F7', '#475467') },
+        { id: 'QR-••••-77ZA', type: 'QR enrolment code', by: 'Lukas Frei', valid: '15–16 Mar 2025', state: 'Used', style: pill('#F2F4F7', '#475467') }
+      ]
+    };
+  }
+}
+
+return Component;
+})();
+mountScreen('Profile');</script>
+</body>
+</html>

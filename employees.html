@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Employees · Identity Registry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F5F7}
+a{color:#4338CA;text-decoration:none}a:hover{color:#3730A3}
+.card{background:#FFFFFF;border:1px solid #E6E8EC;border-radius:16px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 6px 20px rgba(16,24,40,.04)}
+.btn{height:40px;padding:0 14px;border:1px solid #D0D5DD;border-radius:10px;background:#FFFFFF;font:600 14px Geist,sans-serif;color:#101828;display:inline-flex;align-items:center;gap:8px;cursor:pointer;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.bp{background:#4338CA;border-color:#4338CA;color:#FFFFFF}
+tr.r:hover td{background:#F9FAFB}
+th{padding:11px 12px;font-weight:600;text-align:left;font-size:12px;color:#475467;background:#F9FAFB;border-bottom:1px solid #EAECF0}
+td{padding:13px 12px;border-bottom:1px solid #EAECF0}
+</style>
+<style>
+body{margin:0}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl-Employees">
+
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; font-family: Geist, Inter, system-ui, sans-serif; color: #101828; background: #F4F5F7">
+<div style="flex: 1 1 264px; display: flex"><template data-sc="import" name="Sidebar" active="employees" hint-size="264px,100%"></template></div>
+
+<main style="flex: 999 1 560px; min-width: 0; padding: 26px 32px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+  <header style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between">
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <span style="font-size: 13px; color: #667085">Workspace / Employees</span>
+      <h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.025em">Employees</h1>
+      <p style="margin: 0; font-size: 14px; color: #475467">1,284 records · profiles, biometric references and access tokens.</p>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px">
+      <button class="btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 16v4h16v-4M12 4v12m0 0l-4-4m4 4l4-4"></path></svg>Import</button>
+      <button class="btn"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 16v4h16v-4M12 16V4m0 0L8 8m4-4l4 4"></path></svg>Export</button>
+      <a href="register.html" class="btn bp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Register employee</a>
+    </div>
+  </header>
+
+  <section class="card" style="display: flex; flex-direction: column; overflow: hidden">
+    <div role="tablist" aria-label="Status" style="display: flex; gap: 4px; padding: 0 20px; border-bottom: 1px solid #EAECF0; overflow-x: auto">
+      <template data-sc="for" list="{{tabs}}" as="t" hint-placeholder-count="4">
+        <button role="tab" onClick="{{t.pick}}" style="{{t.style}}">{{t.label}}<span style="{{t.count}}">{{t.n}}</span></button>
+      </template>
+    </div>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center; padding: 14px 20px">
+      <label style="flex: 1 1 260px; max-width: 360px; height: 40px; display: flex; align-items: center; gap: 10px; padding: 0 12px; border: 1px solid #D0D5DD; border-radius: 10px; color: #667085; box-sizing: border-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg>
+        <input type="search" aria-label="Search employees" placeholder="Name, employee ID, email" style="flex: 1; min-width: 0; border: 0; outline: 0; font: 14px Geist, sans-serif; background: transparent; color: #101828">
+      </label>
+      <button class="btn">Department <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+      <button class="btn">Biometrics <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+      <button class="btn">Token state <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></button>
+      <button class="btn" style="margin-left: auto"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"></path></svg>Columns</button>
+    </div>
+
+    <template data-sc="if" value="{{hasSel}}" hint-placeholder-val="{{ false }}">
+      <div style="margin: 0 20px 14px; padding: 10px 14px; border-radius: 12px; background: #0A0E1A; color: #FFFFFF; display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+        <span style="font-size: 14px; font-weight: 600; flex: 1">{{selCount}} selected</span>
+        <button style="height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid #2B3450; background: #141A2E; color: #FFFFFF; font: 600 13px Geist, sans-serif">Issue tokens</button>
+        <button style="height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid #2B3450; background: #141A2E; color: #FFFFFF; font: 600 13px Geist, sans-serif">Export</button>
+        <button style="height: 36px; padding: 0 12px; border-radius: 8px; border: 1px solid #7A271A; background: #2A1215; color: #FDA29B; font: 600 13px Geist, sans-serif">Deactivate</button>
+        <button onClick="{{clear}}" style="height: 36px; padding: 0 10px; border: 0; background: none; color: #A3ACBD; font: 600 13px Geist, sans-serif; cursor: pointer">Clear</button>
+      </div>
+    </template>
+
+    <div style="overflow-x: auto">
+      <table style="width: 100%; min-width: 960px; border-collapse: collapse; font-size: 14px">
+        <thead><tr>
+          <th style="width: 44px; padding-left: 20px"><input type="checkbox" aria-label="Select all" style="width: 16px; height: 16px; accent-color: #4338CA"></th>
+          <th>Employee</th><th>Employee ID</th><th>Department</th><th>Biometrics</th><th>Token</th><th>Status</th><th>Last modified</th><th style="width: 48px"><span style="position: absolute; left: -9999px">Actions</span></th>
+        </tr></thead>
+        <tbody>
+          <template data-sc="for" list="{{rows}}" as="r" hint-placeholder-count="9">
+            <tr class="r">
+              <td style="padding-left: 20px"><input type="checkbox" checked="{{r.sel}}" onChange="{{r.toggle}}" aria-label="Select {{r.name}}" style="width: 16px; height: 16px; accent-color: #4338CA"></td>
+              <td><a href="employee.html" style="display: flex; align-items: center; gap: 12px; color: #101828">
+                <span style="{{r.av}}">{{r.initials}}</span>
+                <span style="display: flex; flex-direction: column; gap: 1px"><span style="font-weight: 600">{{r.name}}</span><span style="font-size: 12px; color: #667085">{{r.email}}</span></span>
+              </a></td>
+              <td style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #344054">{{r.id}}</td>
+              <td><span style="display: flex; flex-direction: column; gap: 1px"><span style="color: #344054">{{r.dept}}</span><span style="font-size: 12px; color: #667085">{{r.role}}</span></span></td>
+              <td><span style="display: flex; gap: 6px">
+                <span title="Face: {{r.faceT}}" style="{{r.face}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 8V5a1 1 0 011-1h3M16 4h3a1 1 0 011 1v3M20 16v3a1 1 0 01-1 1h-3M8 20H5a1 1 0 01-1-1v-3M9 10h.01M15 10h.01M9.5 15a3.5 3.5 0 005 0"></path></svg>Face</span>
+                <span title="Fingerprint: {{r.fingT}}" style="{{r.fing}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 11v6M8 13a4 4 0 018 0v2M5 11a7 7 0 0114 0v4"></path></svg>Finger</span>
+              </span></td>
+              <td><span style="display: flex; flex-direction: column; gap: 1px"><span style="color: #344054">{{r.token}}</span><span style="font-size: 12px; color: #667085">{{r.tokenSub}}</span></span></td>
+              <td><span style="{{r.st}}"><span style="{{r.stDot}}"></span>{{r.status}}</span></td>
+              <td style="color: #475467; font-size: 13px">{{r.modified}}</td>
+              <td><button aria-label="Actions for {{r.name}}" style="width: 36px; height: 36px; border: 0; border-radius: 8px; background: none; color: #667085; cursor: pointer; display: flex; align-items: center; justify-content: center"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="1.6"></circle><circle cx="12" cy="12" r="1.6"></circle><circle cx="12" cy="19" r="1.6"></circle></svg></button></td>
+            </tr>
+          </template>
+        </tbody>
+      </table>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding: 14px 20px; font-size: 13px; color: #475467">
+      <span>Showing 1–{{shown}} of 1,284</span>
+      <div style="display: flex; gap: 6px; align-items: center">
+        <button class="btn" style="height: 36px">Previous</button>
+        <span style="width: 36px; height: 36px; border-radius: 8px; background: #EEF0FF; color: #3730A3; font-weight: 600; display: flex; align-items: center; justify-content: center">1</span>
+        <span style="width: 36px; text-align: center">2</span><span style="width: 36px; text-align: center">3</span><span style="width: 24px; text-align: center">…</span><span style="width: 36px; text-align: center">143</span>
+        <button class="btn" style="height: 36px">Next</button>
+      </div>
+    </div>
+  </section>
+</main>
+</div>
+</template>
+<template id="tpl-Sidebar">
+
+<aside style="width: 100%; min-height: 100vh; height: 100%; box-sizing: border-box; background: #0A0E1A; color: #A3ACBD; font-family: Geist, Inter, system-ui, sans-serif; padding: 22px 14px 18px; display: flex; flex-direction: column; gap: 22px">
+  <div style="display: flex; align-items: center; gap: 11px; padding: 0 8px">
+    <div style="width: 34px; height: 34px; border-radius: 10px; background: #4338CA; box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); display: flex; align-items: center; justify-content: center">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"></path><circle cx="12" cy="11" r="2.5"></circle></svg>
+    </div>
+    <div style="display: flex; flex-direction: column; line-height: 1.2">
+      <span style="font-weight: 600; font-size: 15px; color: #FFFFFF; letter-spacing: -0.01em">Identity Registry</span>
+      <span style="font-size: 12px; color: #8590A3">Admin console</span>
+    </div>
+  </div>
+
+  <button style="display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid #1F2638; background: #10162A; color: #E4E8F0; font: 500 13px Geist, sans-serif; cursor: pointer">
+    <span style="width: 8px; height: 8px; border-radius: 50%; background: #32D583; box-shadow: 0 0 0 3px rgba(50,213,131,.18)"></span>
+    <span style="flex: 1; text-align: left">Production · Zürich</span>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 10l5 5 5-5"></path></svg>
+  </button>
+
+  <nav aria-label="Main" style="display: flex; flex-direction: column; gap: 2px">
+    <template data-sc="for" list="{{groups}}" as="g" hint-placeholder-count="2">
+      <span style="font-size: 11px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: #8590A3; padding: 14px 12px 6px">{{g.label}}</span>
+      <template data-sc="for" list="{{g.items}}" as="n" hint-placeholder-count="4">
+        <a href="{{n.href}}" style="{{n.style}}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.d}}"></path></svg>
+          <span style="flex: 1">{{n.label}}</span>
+          <template data-sc="if" value="{{n.hasBadge}}" hint-placeholder-val="{{ false }}"><span style="min-width: 22px; height: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 999px; background: #262F4D; color: #C7CEFF; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{n.badge}}</span></template>
+        </a>
+      </template>
+    </template>
+  </nav>
+
+  <div style="margin-top: auto; display: flex; flex-direction: column; gap: 12px">
+    <div style="border: 1px solid #1F2638; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 8px; background: #0E1324">
+      <div style="display: flex; align-items: center; gap: 8px; color: #E4E8F0; font-size: 13px; font-weight: 600">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A5B4FC" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"></path><path d="M9 12l2 2 4-4"></path></svg>Compliance status
+      </div>
+      <span style="font-size: 12px; line-height: 1.5; color: #A3ACBD">Audit log sealed daily. Last integrity check passed 06:00.</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px; padding: 8px">
+      <div style="width: 34px; height: 34px; border-radius: 50%; background: #4338CA; color: #FFFFFF; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center">LF</div>
+      <div style="display: flex; flex-direction: column; flex: 1; min-width: 0; line-height: 1.3">
+        <span style="font-size: 13px; color: #FFFFFF; font-weight: 600">Lukas Frei</span>
+        <span style="font-size: 12px; color: #8590A3">Super admin</span>
+      </div>
+      <a href="login.html" aria-label="Sign out" style="width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #A3ACBD"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 17l5-5-5-5M20 12H9M12 21H5a2 2 0 01-2-2V5a2 2 0 012-2h7"></path></svg></a>
+    </div>
+  </div>
+</aside>
+</template>
+<script src="runtime.js"></script>
+<script>window.__C['Sidebar'] = (function () {
+
+class Component extends DCLogic {
+  renderVals() {
+    const act = this.props.active ?? 'overview';
+    const mk = (key, label, href, d, badge) => {
+      const on = key === act;
+      return { label, href, d, badge: badge || '', hasBadge: !!badge,
+        style: 'display:flex;align-items:center;gap:11px;min-height:40px;padding:0 12px;border-radius:9px;font-size:14px;text-decoration:none;' + (on ? 'background:#1A2136;color:#FFFFFF;font-weight:600;box-shadow:inset 0 0 0 1px #262F4D' : 'color:#A3ACBD;font-weight:500') };
+    };
+    return {
+      groups: [
+        { label: 'Workspace', items: [
+          mk('overview', 'Overview', 'index.html', 'M3 13h8V3H3zM13 21h8v-8h-8zM13 3v6h8V3zM3 21h8v-4H3z'),
+          mk('employees', 'Employees', 'employees.html', 'M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM22 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8'),
+          mk('register', 'Registrations', 'register.html', 'M12 5v14M5 12h14', '37'),
+          mk('tokens', 'One-time tokens', 'tokens.html', 'M15 7a2 2 0 012 2M21 9a6 6 0 01-7.7 5.7L11 17H9v2H7v2H3v-3.6l6.3-6.3A6 6 0 1121 9z'),
+          mk('audit', 'Change history', 'history.html', 'M12 8v4l3 2M3.05 11a9 9 0 11.5 4M3 4v5h5')
+        ] },
+        { label: 'Platform', items: [
+          mk('api', 'API & integrations', 'api.html', 'M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14'),
+          mk('admins', 'Administrators', 'admins.html', 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z'),
+          mk('settings', 'Settings', '#', 'M12 15a3 3 0 100-6 3 3 0 000 6zM19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-2.9 1.2V21a2 2 0 11-4 0v-.1A1.7 1.7 0 004.6 19.4l-.1.1a2 2 0 11-2.8-2.8l.1-.1A1.7 1.7 0 003 14H3a2 2 0 110-4h.1A1.7 1.7 0 004.6 9 1.7 1.7 0 004.3 7.2l-.1-.1a2 2 0 112.8-2.8l.1.1A1.7 1.7 0 0010 3.1V3a2 2 0 114 0v.1a1.7 1.7 0 002.9 1.2l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z')
+        ] }
+      ]
+    };
+  }
+}
+
+return Component;
+})();</script>
+<script>window.__C['Employees'] = (function () {
+
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { tab: 'All', sel: { 'EMP-00398': true, 'EMP-00344': true } }; }
+  renderVals() {
+    const pill = (bg, fg) => 'display:inline-flex;align-items:center;gap:5px;height:24px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:600;background:' + bg + ';color:' + fg;
+    const bio = { ok: [pill('#ECFDF3', '#067647'), 'enrolled'], pending: [pill('#FFFAEB', '#B54708'), 'pending'], none: [pill('#F2F4F7', '#475467'), 'not captured'] };
+    const st = { Active: ['#ECFDF3', '#067647', '#12B76A'], Pending: ['#FFFAEB', '#B54708', '#F79009'], Deactivated: ['#F2F4F7', '#344054', '#98A2B3'] };
+    const tints = [['#EEF0FF', '#3730A3'], ['#E0F2FE', '#075985'], ['#FDF2FA', '#9E165F'], ['#ECFDF3', '#05603A'], ['#FEF6EE', '#93370D']];
+    const data = [
+      ['Anna Keller', 'EMP-00412', 'Treasury', 'Treasury analyst', 'ok', 'ok', 'Active', 'exp. 16 Dec', 'Active', 'Today, 14:22'],
+      ['Marco Bianchi', 'EMP-00398', 'Compliance', 'Compliance officer', 'ok', 'pending', 'Not issued', 'awaiting biometrics', 'Pending', 'Today, 11:05'],
+      ['Sophie Laurent', 'EMP-00377', 'Risk', 'Risk manager', 'ok', 'ok', 'Active', 'exp. 9 Jan', 'Active', '1 Dec, 16:40'],
+      ['Daniel Meier', 'EMP-00351', 'IT Security', 'Security engineer', 'ok', 'ok', 'Expired', 'on 30 Nov', 'Active', '30 Nov, 09:12'],
+      ['Leila Haddad', 'EMP-00344', 'Retail Banking', 'Client advisor', 'pending', 'pending', 'Not issued', 'awaiting biometrics', 'Pending', '29 Nov, 15:31'],
+      ['Thomas Wyss', 'EMP-00329', 'Operations', 'Operations lead', 'ok', 'ok', 'Revoked', 'on 27 Nov', 'Deactivated', '27 Nov, 10:02'],
+      ['Nina Brunner', 'EMP-00315', 'Human Resources', 'HR partner', 'ok', 'none', 'Active', 'exp. 3 Jan', 'Active', '25 Nov, 13:48'],
+      ['Jonas Fischer', 'EMP-00302', 'Treasury', 'Payments specialist', 'ok', 'ok', 'Active', 'exp. 21 Dec', 'Active', '24 Nov, 08:55'],
+      ['Claire Dubois', 'EMP-00291', 'Legal', 'Legal counsel', 'ok', 'ok', 'Active', 'exp. 11 Jan', 'Active', '22 Nov, 17:20']
+    ];
+    const sel = this.state.sel;
+    const all = data.map((d, i) => {
+      const s = st[d[8]], t = tints[i % 5];
+      return { name: d[0], id: d[1], dept: d[2], role: d[3], token: d[6], tokenSub: d[7], status: d[8], modified: d[9],
+        email: d[0].toLowerCase().replace(' ', '.') + '@institution.ch', initials: d[0].split(' ').map((w) => w[0]).join(''),
+        av: 'flex:none;width:36px;height:36px;border-radius:50%;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;background:' + t[0] + ';color:' + t[1],
+        face: bio[d[4]][0], faceT: bio[d[4]][1], fing: bio[d[5]][0], fingT: bio[d[5]][1],
+        st: pill(s[0], s[1]), stDot: 'width:6px;height:6px;border-radius:50%;background:' + s[2],
+        sel: !!sel[d[1]], toggle: () => this.setState({ sel: Object.assign({}, sel, { [d[1]]: !sel[d[1]] }) }) };
+    });
+    const tab = this.state.tab;
+    const rows = tab === 'All' ? all : all.filter((r) => r.status === tab);
+    const tabs = ['All', 'Active', 'Pending', 'Deactivated'].map((l) => { const on = l === tab;
+      return { label: l, n: l === 'All' ? all.length : all.filter((r) => r.status === l).length, pick: () => this.setState({ tab: l }),
+        style: 'height:48px;padding:0 12px;border:0;background:none;cursor:pointer;display:flex;align-items:center;gap:8px;font:600 14px Geist,sans-serif;margin-bottom:-1px;' + (on ? 'color:#3730A3;border-bottom:2px solid #4338CA' : 'color:#475467;border-bottom:2px solid transparent'),
+        count: 'height:20px;min-width:20px;padding:0 6px;box-sizing:border-box;border-radius:999px;font-size:12px;display:flex;align-items:center;justify-content:center;' + (on ? 'background:#EEF0FF;color:#3730A3' : 'background:#F2F4F7;color:#475467') }; });
+    const selCount = Object.values(sel).filter(Boolean).length;
+    return { rows, tabs, shown: rows.length, selCount, hasSel: selCount > 0, clear: () => this.setState({ sel: {} }) };
+  }
+}
+
+return Component;
+})();
+mountScreen('Employees');</script>
+</body>
+</html>

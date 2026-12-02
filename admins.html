@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Administrators and roles · Identity Registry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F5F7}
+a{color:#4338CA;text-decoration:none}a:hover{color:#3730A3}
+.card{background:#FFFFFF;border:1px solid #E6E8EC;border-radius:16px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 6px 20px rgba(16,24,40,.04)}
+.btn{height:40px;padding:0 14px;border:1px solid #D0D5DD;border-radius:10px;background:#FFFFFF;font:600 14px Geist,sans-serif;color:#101828;display:inline-flex;align-items:center;gap:8px;cursor:pointer;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.bp{background:#4338CA;border-color:#4338CA;color:#FFFFFF}
+th{padding:11px 12px;font-weight:600;text-align:left;font-size:12px;color:#475467;background:#F9FAFB;border-bottom:1px solid #EAECF0}
+td{padding:12px;border-bottom:1px solid #EAECF0}
+</style>
+<style>
+body{margin:0}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl-Admins">
+
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; font-family: Geist, Inter, system-ui, sans-serif; color: #101828; background: #F4F5F7">
+<div style="flex: 1 1 264px; display: flex"><template data-sc="import" name="Sidebar" active="admins" hint-size="264px,100%"></template></div>
+
+<main style="flex: 999 1 560px; min-width: 0; padding: 26px 32px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 20px">
+  <header style="display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-end; justify-content: space-between">
+    <div style="display: flex; flex-direction: column; gap: 6px">
+      <span style="font-size: 13px; color: #667085">Platform / Administrators</span>
+      <h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.025em">Administrators &amp; roles</h1>
+      <p style="margin: 0; font-size: 14px; color: #475467">Who can manage employee records, and what each role is allowed to do.</p>
+    </div>
+    <button class="btn bp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Invite administrator</button>
+  </header>
+
+  <section class="card" style="overflow: hidden">
+    <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px 20px; flex-wrap: wrap; gap: 10px"><h2 style="margin: 0; font-size: 16px; font-weight: 600">Administrators <span style="color: #667085; font-weight: 500">· 9</span></h2><span style="display: inline-flex; align-items: center; gap: 6px; height: 28px; padding: 0 10px; border-radius: 999px; background: #FFFAEB; color: #B54708; font-size: 12px; font-weight: 600">Access review due 15 Dec</span></div>
+    <div style="overflow-x: auto"><table style="width: 100%; min-width: 820px; border-collapse: collapse; font-size: 14px">
+      <thead><tr><th style="padding-left: 20px">Administrator</th><th>Role</th><th>MFA</th><th>Last sign-in</th><th>Status</th><th style="padding-right: 20px; text-align: right">Action</th></tr></thead>
+      <tbody><template data-sc="for" list="{{admins}}" as="a" hint-placeholder-count="6"><tr>
+        <td style="padding-left: 20px"><span style="display: flex; align-items: center; gap: 12px"><span style="{{a.av}}">{{a.ini}}</span><span style="display: flex; flex-direction: column; gap: 1px"><span style="font-weight: 600">{{a.name}}</span><span style="font-size: 12px; color: #667085">{{a.email}}</span></span></span></td>
+        <td><span style="{{a.roleStyle}}">{{a.role}}</span></td>
+        <td style="color: #344054; font-size: 13px">{{a.mfa}}</td>
+        <td style="color: #475467; font-size: 13px">{{a.last}}</td>
+        <td><span style="{{a.st}}">{{a.status}}</span></td>
+        <td style="padding-right: 20px; text-align: right"><button style="height: 34px; padding: 0 12px; border-radius: 8px; border: 1px solid #D0D5DD; background: #FFFFFF; font: 600 13px Geist, sans-serif; color: #344054; cursor: pointer">Edit</button></td>
+      </tr></template></tbody>
+    </table></div>
+  </section>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 20px; align-items: flex-start">
+    <section class="card" style="flex: 999 1 560px; min-width: 0; overflow: hidden">
+      <div style="padding: 16px 20px; display: flex; flex-direction: column; gap: 4px"><h2 style="margin: 0; font-size: 16px; font-weight: 600">Role permissions</h2><span style="font-size: 13px; color: #667085">Roles are fixed in this release; custom roles can follow.</span></div>
+      <div style="overflow-x: auto"><table style="width: 100%; min-width: 620px; border-collapse: collapse; font-size: 14px">
+        <thead><tr><th style="padding-left: 20px">Permission</th><template data-sc="for" list="{{roles}}" as="r" hint-placeholder-count="4"><th style="text-align: center">{{r}}</th></template></tr></thead>
+        <tbody><template data-sc="for" list="{{perms}}" as="p" hint-placeholder-count="8"><tr>
+          <td style="padding-left: 20px; color: #344054">{{p.label}}</td>
+          <template data-sc="for" list="{{p.cells}}" as="c" hint-placeholder-count="4"><td style="text-align: center"><span style="{{c.style}}" aria-label="{{c.aria}}"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="{{c.d}}"></path></svg></span></td></template>
+        </tr></template></tbody>
+      </table></div>
+    </section>
+
+    <section class="card" style="flex: 1 1 320px; padding: 20px 22px; display: flex; flex-direction: column; gap: 6px">
+      <h2 style="margin: 0 0 8px; font-size: 16px; font-weight: 600">Security policy</h2>
+      <template data-sc="for" list="{{policies}}" as="s" hint-placeholder-count="5">
+        <div style="display: flex; gap: 14px; align-items: center; padding: 12px 0; border-top: 1px solid #EAECF0">
+          <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 600">{{s.label}}</span><span style="font-size: 12px; color: #667085">{{s.sub}}</span></span>
+          <button role="switch" aria-checked="{{s.on}}" aria-label="{{s.label}}" onClick="{{s.toggle}}" style="{{s.track}}"><span style="{{s.knob}}"></span></button>
+        </div>
+      </template>
+    </section>
+  </div>
+</main>
+</div>
+</template>
+<template id="tpl-Sidebar">
+
+<aside style="width: 100%; min-height: 100vh; height: 100%; box-sizing: border-box; background: #0A0E1A; color: #A3ACBD; font-family: Geist, Inter, system-ui, sans-serif; padding: 22px 14px 18px; display: flex; flex-direction: column; gap: 22px">
+  <div style="display: flex; align-items: center; gap: 11px; padding: 0 8px">
+    <div style="width: 34px; height: 34px; border-radius: 10px; background: #4338CA; box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); display: flex; align-items: center; justify-content: center">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"></path><circle cx="12" cy="11" r="2.5"></circle></svg>
+    </div>
+    <div style="display: flex; flex-direction: column; line-height: 1.2">
+      <span style="font-weight: 600; font-size: 15px; color: #FFFFFF; letter-spacing: -0.01em">Identity Registry</span>
+      <span style="font-size: 12px; color: #8590A3">Admin console</span>
+    </div>
+  </div>
+
+  <button style="display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid #1F2638; background: #10162A; color: #E4E8F0; font: 500 13px Geist, sans-serif; cursor: pointer">
+    <span style="width: 8px; height: 8px; border-radius: 50%; background: #32D583; box-shadow: 0 0 0 3px rgba(50,213,131,.18)"></span>
+    <span style="flex: 1; text-align: left">Production · Zürich</span>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 10l5 5 5-5"></path></svg>
+  </button>
+
+  <nav aria-label="Main" style="display: flex; flex-direction: column; gap: 2px">
+    <template data-sc="for" list="{{groups}}" as="g" hint-placeholder-count="2">
+      <span style="font-size: 11px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: #8590A3; padding: 14px 12px 6px">{{g.label}}</span>
+      <template data-sc="for" list="{{g.items}}" as="n" hint-placeholder-count="4">
+        <a href="{{n.href}}" style="{{n.style}}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.d}}"></path></svg>
+          <span style="flex: 1">{{n.label}}</span>
+          <template data-sc="if" value="{{n.hasBadge}}" hint-placeholder-val="{{ false }}"><span style="min-width: 22px; height: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 999px; background: #262F4D; color: #C7CEFF; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{n.badge}}</span></template>
+        </a>
+      </template>
+    </template>
+  </nav>
+
+  <div style="margin-top: auto; display: flex; flex-direction: column; gap: 12px">
+    <div style="border: 1px solid #1F2638; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 8px; background: #0E1324">
+      <div style="display: flex; align-items: center; gap: 8px; color: #E4E8F0; font-size: 13px; font-weight: 600">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A5B4FC" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"></path><path d="M9 12l2 2 4-4"></path></svg>Compliance status
+      </div>
+      <span style="font-size: 12px; line-height: 1.5; color: #A3ACBD">Audit log sealed daily. Last integrity check passed 06:00.</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px; padding: 8px">
+      <div style="width: 34px; height: 34px; border-radius: 50%; background: #4338CA; color: #FFFFFF; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center">LF</div>
+      <div style="display: flex; flex-direction: column; flex: 1; min-width: 0; line-height: 1.3">
+        <span style="font-size: 13px; color: #FFFFFF; font-weight: 600">Lukas Frei</span>
+        <span style="font-size: 12px; color: #8590A3">Super admin</span>
+      </div>
+      <a href="login.html" aria-label="Sign out" style="width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #A3ACBD"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 17l5-5-5-5M20 12H9M12 21H5a2 2 0 01-2-2V5a2 2 0 012-2h7"></path></svg></a>
+    </div>
+  </div>
+</aside>
+</template>
+<script src="runtime.js"></script>
+<script>window.__C['Sidebar'] = (function () {
+
+class Component extends DCLogic {
+  renderVals() {
+    const act = this.props.active ?? 'overview';
+    const mk = (key, label, href, d, badge) => {
+      const on = key === act;
+      return { label, href, d, badge: badge || '', hasBadge: !!badge,
+        style: 'display:flex;align-items:center;gap:11px;min-height:40px;padding:0 12px;border-radius:9px;font-size:14px;text-decoration:none;' + (on ? 'background:#1A2136;color:#FFFFFF;font-weight:600;box-shadow:inset 0 0 0 1px #262F4D' : 'color:#A3ACBD;font-weight:500') };
+    };
+    return {
+      groups: [
+        { label: 'Workspace', items: [
+          mk('overview', 'Overview', 'index.html', 'M3 13h8V3H3zM13 21h8v-8h-8zM13 3v6h8V3zM3 21h8v-4H3z'),
+          mk('employees', 'Employees', 'employees.html', 'M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM22 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8'),
+          mk('register', 'Registrations', 'register.html', 'M12 5v14M5 12h14', '37'),
+          mk('tokens', 'One-time tokens', 'tokens.html', 'M15 7a2 2 0 012 2M21 9a6 6 0 01-7.7 5.7L11 17H9v2H7v2H3v-3.6l6.3-6.3A6 6 0 1121 9z'),
+          mk('audit', 'Change history', 'history.html', 'M12 8v4l3 2M3.05 11a9 9 0 11.5 4M3 4v5h5')
+        ] },
+        { label: 'Platform', items: [
+          mk('api', 'API & integrations', 'api.html', 'M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14'),
+          mk('admins', 'Administrators', 'admins.html', 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z'),
+          mk('settings', 'Settings', '#', 'M12 15a3 3 0 100-6 3 3 0 000 6zM19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-2.9 1.2V21a2 2 0 11-4 0v-.1A1.7 1.7 0 004.6 19.4l-.1.1a2 2 0 11-2.8-2.8l.1-.1A1.7 1.7 0 003 14H3a2 2 0 110-4h.1A1.7 1.7 0 004.6 9 1.7 1.7 0 004.3 7.2l-.1-.1a2 2 0 112.8-2.8l.1.1A1.7 1.7 0 0010 3.1V3a2 2 0 114 0v.1a1.7 1.7 0 002.9 1.2l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z')
+        ] }
+      ]
+    };
+  }
+}
+
+return Component;
+})();</script>
+<script>window.__C['Admins'] = (function () {
+
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { pol: { mfa: true, timeout: true, ip: true, dual: false, export: true } }; }
+  renderVals() {
+    const pill = (bg, fg) => 'display:inline-flex;align-items:center;height:24px;padding:0 9px;border-radius:999px;font-size:12px;font-weight:600;background:' + bg + ';color:' + fg;
+    const R = { 'Super admin': pill('#0A0E1A', '#FFFFFF'), Registrar: pill('#EEF0FF', '#3730A3'), Auditor: pill('#FDF2FA', '#9E165F'), 'Read-only': pill('#F2F4F7', '#344054') };
+    const tints = [['#EEF0FF', '#3730A3'], ['#E0F2FE', '#075985'], ['#FDF2FA', '#9E165F'], ['#ECFDF3', '#05603A'], ['#FEF6EE', '#93370D']];
+    const data = [
+      ['Lukas Frei', 'Super admin', 'Authenticator app', 'Today, 07:30', 'Active'],
+      ['Marta Rossi', 'Registrar', 'Hardware key', 'Today, 08:12', 'Active'],
+      ['Jan Huber', 'Registrar', 'Authenticator app', 'Yesterday', 'Locked'],
+      ['Priya Nair', 'Auditor', 'Hardware key', '28 Nov', 'Active'],
+      ['Felix Wagner', 'Read-only', 'Authenticator app', '19 Nov', 'Active'],
+      ['Sara Costa', 'Registrar', 'Not set up', 'Never', 'Invited']
+    ];
+    const S = { Active: pill('#ECFDF3', '#067647'), Locked: pill('#FEF3F2', '#B42318'), Invited: pill('#FFFAEB', '#B54708') };
+    const admins = data.map((d, i) => ({ name: d[0], role: d[1], roleStyle: R[d[1]], mfa: d[2], last: d[3], status: d[4], st: S[d[4]],
+      email: d[0].toLowerCase().replace(' ', '.') + '@institution.ch', ini: d[0].split(' ').map((w) => w[0]).join(''),
+      av: 'flex:none;width:36px;height:36px;border-radius:50%;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center;background:' + tints[i % 5][0] + ';color:' + tints[i % 5][1] }));
+    const roles = ['Super admin', 'Registrar', 'Auditor', 'Read-only'];
+    const yes = { style: 'display:inline-flex;width:24px;height:24px;border-radius:50%;align-items:center;justify-content:center;background:#ECFDF3;color:#067647', d: 'M5 12l5 5L20 7', aria: 'Allowed' };
+    const no = { style: 'display:inline-flex;width:24px;height:24px;border-radius:50%;align-items:center;justify-content:center;background:#F2F4F7;color:#98A2B3', d: 'M6 12h12', aria: 'Not allowed' };
+    const perms = [
+      ['View employee records', 1, 1, 1, 1], ['Register and edit employees', 1, 1, 0, 0], ['Enrol biometric references', 1, 1, 0, 0],
+      ['Issue and revoke tokens', 1, 1, 0, 0], ['Deactivate employees', 1, 0, 0, 0], ['View change history', 1, 0, 1, 0],
+      ['Manage API keys and webhooks', 1, 0, 0, 0], ['Manage administrators', 1, 0, 0, 0]
+    ].map((p) => ({ label: p[0], cells: p.slice(1).map((v) => v ? yes : no) }));
+    const pol = this.state.pol;
+    const defs = [['mfa', 'Require MFA for all administrators', 'Authenticator app or hardware key'], ['timeout', 'Sign out after 15 minutes idle', 'Applies to every session'], ['ip', 'Allow sign-in from office network only', '10.20.0.0/16 and VPN'], ['dual', 'Four-eyes approval for deactivation', 'A second admin must approve'], ['export', 'Watermark exported files', 'Name and time on every page']];
+    const policies = defs.map((d) => { const on = !!pol[d[0]]; return { label: d[1], sub: d[2], on: on ? 'true' : 'false',
+      toggle: () => this.setState({ pol: Object.assign({}, pol, { [d[0]]: !on }) }),
+      track: 'flex:none;width:44px;height:26px;border-radius:999px;border:0;padding:3px;cursor:pointer;display:flex;box-sizing:border-box;justify-content:' + (on ? 'flex-end' : 'flex-start') + ';background:' + (on ? '#4338CA' : '#D0D5DD'),
+      knob: 'width:20px;height:20px;border-radius:50%;background:#FFFFFF;box-shadow:0 1px 3px rgba(16,24,40,.2)' }; });
+    return { admins, roles, perms, policies };
+  }
+}
+
+return Component;
+})();
+mountScreen('Admins');</script>
+</body>
+</html>

@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview · Identity Registry</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F5F7}
+a{color:#4338CA;text-decoration:none}a:hover{color:#3730A3}
+.card{background:#FFFFFF;border:1px solid #E6E8EC;border-radius:16px;box-shadow:0 1px 2px rgba(16,24,40,.04),0 6px 20px rgba(16,24,40,.04)}
+.btn{height:42px;padding:0 15px;border:1px solid #D0D5DD;border-radius:10px;background:#FFFFFF;font:600 14px Geist,sans-serif;color:#101828;display:inline-flex;align-items:center;gap:8px;cursor:pointer;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.bp{background:#4338CA;border-color:#4338CA;color:#FFFFFF;box-shadow:0 1px 2px rgba(16,24,40,.1),inset 0 1px 0 rgba(255,255,255,.15)}
+.bar:hover{background:#3730A3 !important}
+</style>
+<style>
+body{margin:0}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="tpl-Main">
+
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; font-family: Geist, Inter, system-ui, sans-serif; color: #101828; background: #F4F5F7">
+<div style="flex: 1 1 264px; display: flex"><template data-sc="import" name="Sidebar" active="overview" hint-size="264px,100%"></template></div>
+
+<main style="flex: 999 1 560px; min-width: 0; padding: 26px 32px 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+  <header style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between">
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <span style="font-size: 13px; color: #667085">Wednesday, 2 December 2026</span>
+      <h1 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.025em">Good afternoon, Lukas</h1>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; gap: 10px; align-items: center">
+      <label style="width: 300px; max-width: 100%; height: 42px; display: flex; align-items: center; gap: 10px; padding: 0 12px; background: #FFFFFF; border: 1px solid #D0D5DD; border-radius: 10px; color: #667085; box-sizing: border-box">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M21 21l-4.3-4.3"></path></svg>
+        <input type="search" aria-label="Search" placeholder="Search people, IDs, tokens" style="flex: 1; min-width: 0; border: 0; outline: 0; font: 14px Geist, sans-serif; background: transparent; color: #101828">
+        <kbd style="font: 500 11px 'Geist Mono', monospace; color: #475467; border: 1px solid #E4E7EC; border-radius: 6px; padding: 2px 6px">⌘K</kbd>
+      </label>
+      <button class="btn" aria-label="Notifications" style="width: 42px; padding: 0; justify-content: center; position: relative"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M18 8a6 6 0 10-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 01-3.4 0"></path></svg><span style="position: absolute; top: 9px; right: 10px; width: 8px; height: 8px; border-radius: 50%; background: #F04438; box-shadow: 0 0 0 2px #FFFFFF"></span></button>
+      <a href="register.html" class="btn bp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Register employee</a>
+    </div>
+  </header>
+
+  <section style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px">
+    <template data-sc="for" list="{{kpis}}" as="k" hint-placeholder-count="4">
+      <div class="card" style="padding: 18px 20px; display: flex; flex-direction: column; gap: 12px">
+        <div style="display: flex; justify-content: space-between; align-items: center">
+          <span style="font-size: 13px; font-weight: 500; color: #475467">{{k.label}}</span>
+          <span style="{{k.chip}}">{{k.delta}}</span>
+        </div>
+        <div style="display: flex; align-items: flex-end; justify-content: space-between; gap: 12px">
+          <span style="font-size: 30px; font-weight: 600; letter-spacing: -0.03em; line-height: 1">{{k.value}}</span>
+          <svg width="110" height="36" viewBox="0 0 110 36" fill="none" aria-hidden="true"><polyline points="{{k.pts}}" stroke="#6172F3" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></polyline></svg>
+        </div>
+        <span style="font-size: 12px; color: #667085">{{k.sub}}</span>
+      </div>
+    </template>
+  </section>
+
+  <div style="display: flex; flex-wrap: wrap; gap: 16px">
+    <section class="card" style="flex: 999 1 520px; min-width: 0; padding: 20px 22px; display: flex; flex-direction: column; gap: 18px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; align-items: flex-start">
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <h2 style="margin: 0; font-size: 16px; font-weight: 600">New registrations</h2>
+          <span style="font-size: 13px; color: #667085">Employee records created per month</span>
+        </div>
+        <div role="group" aria-label="Range" style="display: flex; padding: 3px; background: #F2F4F7; border-radius: 10px">
+          <template data-sc="for" list="{{ranges}}" as="r" hint-placeholder-count="3"><button onClick="{{r.pick}}" style="{{r.style}}">{{r.label}}</button></template>
+        </div>
+      </div>
+      <div style="display: flex; align-items: baseline; gap: 10px"><span style="font-size: 26px; font-weight: 600; letter-spacing: -0.02em">{{total}}</span><span style="font-size: 13px; color: #667085">records in range</span></div>
+      <div style="position: relative; height: 200px; display: flex; align-items: flex-end; gap: 10px; padding-left: 34px; border-bottom: 1px solid #E4E7EC">
+        <div style="position: absolute; left: 0; top: 0; bottom: 0; right: 0; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none">
+          <template data-sc="for" list="{{grid}}" as="g" hint-placeholder-count="4"><div style="display: flex; align-items: center; gap: 8px; font-size: 11px; color: #667085"><span style="width: 26px; text-align: right">{{g}}</span><span style="flex: 1; border-top: 1px dashed #EAECF0"></span></div></template>
+        </div>
+        <template data-sc="for" list="{{bars}}" as="b" hint-placeholder-count="12">
+          <div style="flex: 1; height: 100%; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; position: relative" title="{{b.tip}}">
+            <div class="bar" style="{{b.style}}"></div>
+          </div>
+        </template>
+      </div>
+      <div style="display: flex; gap: 10px; padding-left: 34px; margin-top: -10px">
+        <template data-sc="for" list="{{bars}}" as="b" hint-placeholder-count="12"><span style="flex: 1; text-align: center; font-size: 11px; color: #667085">{{b.m}}</span></template>
+      </div>
+    </section>
+
+    <section class="card" style="flex: 1 1 320px; padding: 20px 22px; display: flex; flex-direction: column; gap: 18px">
+      <div style="display: flex; flex-direction: column; gap: 4px">
+        <h2 style="margin: 0; font-size: 16px; font-weight: 600">Enrolment completeness</h2>
+        <span style="font-size: 13px; color: #667085">Share of active employees with each item on file</span>
+      </div>
+      <template data-sc="for" list="{{complete}}" as="c" hint-placeholder-count="4">
+        <div style="display: flex; flex-direction: column; gap: 8px">
+          <div style="display: flex; justify-content: space-between; font-size: 14px"><span style="font-weight: 500">{{c.label}}</span><span style="font-family: 'Geist Mono', monospace; font-size: 13px; color: #344054">{{c.pct}}</span></div>
+          <div style="height: 8px; border-radius: 999px; background: #EEF0FF; overflow: hidden"><div style="{{c.style}}"></div></div>
+        </div>
+      </template>
+      <a href="employees.html" style="margin-top: auto; font-size: 14px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; min-height: 32px">View 37 incomplete records →</a>
+    </section>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+    <section class="card" style="padding: 20px 22px; display: flex; flex-direction: column; gap: 14px">
+      <h2 style="margin: 0; font-size: 16px; font-weight: 600">Needs attention</h2>
+      <template data-sc="for" list="{{tasks}}" as="t" hint-placeholder-count="4">
+        <a href="{{t.href}}" style="display: flex; gap: 12px; align-items: center; padding: 12px; border: 1px solid #EAECF0; border-radius: 12px; color: #101828">
+          <span style="{{t.ico}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="{{t.d}}"></path></svg></span>
+          <span style="flex: 1; display: flex; flex-direction: column; gap: 2px"><span style="font-size: 14px; font-weight: 600">{{t.title}}</span><span style="font-size: 12px; color: #667085">{{t.sub}}</span></span>
+          <span style="font-size: 14px; font-weight: 600; font-family: 'Geist Mono', monospace">{{t.n}}</span>
+        </a>
+      </template>
+    </section>
+
+    <section class="card" style="padding: 20px 22px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-size: 16px; font-weight: 600">Recent activity</h2><a href="history.html" style="font-size: 13px; font-weight: 600">View all</a></div>
+      <template data-sc="for" list="{{activity}}" as="a" hint-placeholder-count="5">
+        <div style="display: flex; gap: 12px; align-items: flex-start">
+          <span style="flex: none; width: 32px; height: 32px; border-radius: 50%; background: #EEF0FF; color: #3730A3; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{a.who}}</span>
+          <span style="flex: 1; display: flex; flex-direction: column; gap: 2px; font-size: 13px; line-height: 1.45"><span style="color: #344054">{{a.text}}</span><span style="color: #667085; font-size: 12px">{{a.when}}</span></span>
+        </div>
+      </template>
+    </section>
+
+    <section class="card" style="padding: 20px 22px; display: flex; flex-direction: column; gap: 16px; background: #0A0E1A; border-color: #0A0E1A; color: #E4E8F0">
+      <div style="display: flex; justify-content: space-between; align-items: center"><h2 style="margin: 0; font-size: 16px; font-weight: 600; color: #FFFFFF">API health</h2><span style="display: inline-flex; align-items: center; gap: 6px; height: 24px; padding: 0 9px; border-radius: 999px; background: rgba(50,213,131,.14); color: #6CE9A6; font-size: 12px; font-weight: 600"><span style="width: 6px; height: 6px; border-radius: 50%; background: #32D583"></span>Operational</span></div>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px">
+        <template data-sc="for" list="{{api}}" as="x" hint-placeholder-count="4">
+          <div style="padding: 12px; border-radius: 12px; background: #121830; display: flex; flex-direction: column; gap: 4px"><span style="font-size: 12px; color: #A3ACBD">{{x.k}}</span><span style="font-size: 20px; font-weight: 600; color: #FFFFFF; letter-spacing: -0.02em">{{x.v}}</span></div>
+        </template>
+      </div>
+      <div style="display: flex; gap: 3px; align-items: flex-end; height: 28px" aria-label="Uptime, last 30 days: one degraded day">
+        <template data-sc="for" list="{{uptime}}" as="u" hint-placeholder-count="30"><span style="{{u}}"></span></template>
+      </div>
+      <a href="api.html" style="color: #A5B4FC; font-size: 13px; font-weight: 600; min-height: 28px; display: inline-flex; align-items: center">Open API console →</a>
+    </section>
+  </div>
+</main>
+</div>
+</template>
+<template id="tpl-Sidebar">
+
+<aside style="width: 100%; min-height: 100vh; height: 100%; box-sizing: border-box; background: #0A0E1A; color: #A3ACBD; font-family: Geist, Inter, system-ui, sans-serif; padding: 22px 14px 18px; display: flex; flex-direction: column; gap: 22px">
+  <div style="display: flex; align-items: center; gap: 11px; padding: 0 8px">
+    <div style="width: 34px; height: 34px; border-radius: 10px; background: #4338CA; box-shadow: inset 0 0 0 1px rgba(255,255,255,.18); display: flex; align-items: center; justify-content: center">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"></path><circle cx="12" cy="11" r="2.5"></circle></svg>
+    </div>
+    <div style="display: flex; flex-direction: column; line-height: 1.2">
+      <span style="font-weight: 600; font-size: 15px; color: #FFFFFF; letter-spacing: -0.01em">Identity Registry</span>
+      <span style="font-size: 12px; color: #8590A3">Admin console</span>
+    </div>
+  </div>
+
+  <button style="display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 12px; border-radius: 10px; border: 1px solid #1F2638; background: #10162A; color: #E4E8F0; font: 500 13px Geist, sans-serif; cursor: pointer">
+    <span style="width: 8px; height: 8px; border-radius: 50%; background: #32D583; box-shadow: 0 0 0 3px rgba(50,213,131,.18)"></span>
+    <span style="flex: 1; text-align: left">Production · Zürich</span>
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 10l5 5 5-5"></path></svg>
+  </button>
+
+  <nav aria-label="Main" style="display: flex; flex-direction: column; gap: 2px">
+    <template data-sc="for" list="{{groups}}" as="g" hint-placeholder-count="2">
+      <span style="font-size: 11px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: #8590A3; padding: 14px 12px 6px">{{g.label}}</span>
+      <template data-sc="for" list="{{g.items}}" as="n" hint-placeholder-count="4">
+        <a href="{{n.href}}" style="{{n.style}}">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{n.d}}"></path></svg>
+          <span style="flex: 1">{{n.label}}</span>
+          <template data-sc="if" value="{{n.hasBadge}}" hint-placeholder-val="{{ false }}"><span style="min-width: 22px; height: 20px; padding: 0 6px; box-sizing: border-box; border-radius: 999px; background: #262F4D; color: #C7CEFF; font-size: 11px; font-weight: 600; display: flex; align-items: center; justify-content: center">{{n.badge}}</span></template>
+        </a>
+      </template>
+    </template>
+  </nav>
+
+  <div style="margin-top: auto; display: flex; flex-direction: column; gap: 12px">
+    <div style="border: 1px solid #1F2638; border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 8px; background: #0E1324">
+      <div style="display: flex; align-items: center; gap: 8px; color: #E4E8F0; font-size: 13px; font-weight: 600">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#A5B4FC" stroke-width="2" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z"></path><path d="M9 12l2 2 4-4"></path></svg>Compliance status
+      </div>
+      <span style="font-size: 12px; line-height: 1.5; color: #A3ACBD">Audit log sealed daily. Last integrity check passed 06:00.</span>
+    </div>
+    <div style="display: flex; align-items: center; gap: 10px; padding: 8px">
+      <div style="width: 34px; height: 34px; border-radius: 50%; background: #4338CA; color: #FFFFFF; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center">LF</div>
+      <div style="display: flex; flex-direction: column; flex: 1; min-width: 0; line-height: 1.3">
+        <span style="font-size: 13px; color: #FFFFFF; font-weight: 600">Lukas Frei</span>
+        <span style="font-size: 12px; color: #8590A3">Super admin</span>
+      </div>
+      <a href="login.html" aria-label="Sign out" style="width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #A3ACBD"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 17l5-5-5-5M20 12H9M12 21H5a2 2 0 01-2-2V5a2 2 0 012-2h7"></path></svg></a>
+    </div>
+  </div>
+</aside>
+</template>
+<script src="runtime.js"></script>
+<script>window.__C['Sidebar'] = (function () {
+
+class Component extends DCLogic {
+  renderVals() {
+    const act = this.props.active ?? 'overview';
+    const mk = (key, label, href, d, badge) => {
+      const on = key === act;
+      return { label, href, d, badge: badge || '', hasBadge: !!badge,
+        style: 'display:flex;align-items:center;gap:11px;min-height:40px;padding:0 12px;border-radius:9px;font-size:14px;text-decoration:none;' + (on ? 'background:#1A2136;color:#FFFFFF;font-weight:600;box-shadow:inset 0 0 0 1px #262F4D' : 'color:#A3ACBD;font-weight:500') };
+    };
+    return {
+      groups: [
+        { label: 'Workspace', items: [
+          mk('overview', 'Overview', 'index.html', 'M3 13h8V3H3zM13 21h8v-8h-8zM13 3v6h8V3zM3 21h8v-4H3z'),
+          mk('employees', 'Employees', 'employees.html', 'M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2M9 11a4 4 0 100-8 4 4 0 000 8zM22 21v-2a4 4 0 00-3-3.9M16 3.1a4 4 0 010 7.8'),
+          mk('register', 'Registrations', 'register.html', 'M12 5v14M5 12h14', '37'),
+          mk('tokens', 'One-time tokens', 'tokens.html', 'M15 7a2 2 0 012 2M21 9a6 6 0 01-7.7 5.7L11 17H9v2H7v2H3v-3.6l6.3-6.3A6 6 0 1121 9z'),
+          mk('audit', 'Change history', 'history.html', 'M12 8v4l3 2M3.05 11a9 9 0 11.5 4M3 4v5h5')
+        ] },
+        { label: 'Platform', items: [
+          mk('api', 'API & integrations', 'api.html', 'M8 9l-4 3 4 3M16 9l4 3-4 3M14 5l-4 14'),
+          mk('admins', 'Administrators', 'admins.html', 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z'),
+          mk('settings', 'Settings', '#', 'M12 15a3 3 0 100-6 3 3 0 000 6zM19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-2.9 1.2V21a2 2 0 11-4 0v-.1A1.7 1.7 0 004.6 19.4l-.1.1a2 2 0 11-2.8-2.8l.1-.1A1.7 1.7 0 003 14H3a2 2 0 110-4h.1A1.7 1.7 0 004.6 9 1.7 1.7 0 004.3 7.2l-.1-.1a2 2 0 112.8-2.8l.1.1A1.7 1.7 0 0010 3.1V3a2 2 0 114 0v.1a1.7 1.7 0 002.9 1.2l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z')
+        ] }
+      ]
+    };
+  }
+}
+
+return Component;
+})();</script>
+<script>window.__C['Main'] = (function () {
+
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { range: '12M' }; }
+  renderVals() {
+    const spark = (a) => { const mx = Math.max(...a), mn = Math.min(...a); return a.map((v, i) => (i * 110 / (a.length - 1)).toFixed(1) + ',' + (32 - (v - mn) / ((mx - mn) || 1) * 28).toFixed(1)).join(' '); };
+    const chip = (up) => 'height:22px;padding:0 8px;border-radius:999px;font-size:12px;font-weight:600;display:inline-flex;align-items:center;' + (up ? 'background:#ECFDF3;color:#067647' : 'background:#FFFAEB;color:#B54708');
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    const vals = [42, 38, 51, 47, 55, 61, 58, 64, 72, 69, 81, 94];
+    const n = { '3M': 3, '6M': 6, '12M': 12 }[this.state.range];
+    const sel = vals.slice(-n), ms = months.slice(-n);
+    const bars = sel.map((v, i) => ({ m: ms[i], tip: ms[i] + ' 2026: ' + v + ' registrations',
+      style: 'width:100%;max-width:' + (n > 6 ? 28 : 48) + 'px;height:' + (v / 100 * 100) + '%;border-radius:6px 6px 0 0;background:' + (i === sel.length - 1 ? '#4338CA' : '#8098F9') }));
+    const ranges = ['3M', '6M', '12M'].map((l) => { const on = l === this.state.range; return { label: l, pick: () => this.setState({ range: l }),
+      style: 'height:32px;min-width:44px;padding:0 10px;border:0;border-radius:8px;cursor:pointer;font:600 13px Geist,sans-serif;' + (on ? 'background:#FFFFFF;color:#101828;box-shadow:0 1px 2px rgba(16,24,40,.08)' : 'background:transparent;color:#475467') }; });
+    const ico = (bg, fg) => 'flex:none;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:' + bg + ';color:' + fg;
+    return {
+      bars, ranges, total: sel.reduce((a, b) => a + b, 0).toLocaleString('en-US'), grid: ['100', '75', '50', '25'],
+      kpis: [
+        { label: 'Active employees', value: '1,196', delta: '+2.4%', chip: chip(true), sub: 'Across 14 departments', pts: spark([1102, 1118, 1121, 1140, 1152, 1160, 1171, 1183, 1196]) },
+        { label: 'Pending enrolment', value: '37', delta: '+5', chip: chip(false), sub: 'Biometrics or token missing', pts: spark([22, 25, 24, 28, 31, 29, 33, 32, 37]) },
+        { label: 'Active tokens', value: '1,052', delta: '+1.1%', chip: chip(true), sub: '48 expire within 7 days', pts: spark([990, 1004, 1011, 1020, 1018, 1033, 1041, 1046, 1052]) },
+        { label: 'Biometric match rate', value: '99.2%', delta: '+0.3', chip: chip(true), sub: 'Verification calls, last 30 days', pts: spark([98.4, 98.6, 98.5, 98.9, 98.8, 99.0, 99.1, 99.0, 99.2]) }
+      ],
+      complete: [['Profile details', 100], ['Face template', 97], ['Fingerprints (2 of 2)', 93], ['Active one-time token', 88]].map((c) => ({ label: c[0], pct: c[1] + '%', style: 'height:100%;border-radius:999px;background:#4338CA;width:' + c[1] + '%' })),
+      tasks: [
+        { title: 'Fingerprint capture pending', sub: 'Registered, scan not completed', n: '21', href: 'employees.html', ico: ico('#FFFAEB', '#B54708'), d: 'M12 11v6M8 13a4 4 0 018 0v2M5 11a7 7 0 0114 0v4' },
+        { title: 'Tokens expiring this week', sub: 'Reissue or let lapse', n: '48', href: 'tokens.html', ico: ico('#EEF0FF', '#3730A3'), d: 'M12 8v4l3 2M12 21a9 9 0 100-18 9 9 0 000 18z' },
+        { title: 'Failed verification attempts', sub: '3 or more in 24 hours', n: '4', href: 'history.html', ico: ico('#FEF3F2', '#B42318'), d: 'M12 9v4M12 17h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z' },
+        { title: 'Admin access review due', sub: 'Quarterly review, due 15 Dec', n: '9', href: 'admins.html', ico: ico('#F2F4F7', '#344054'), d: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z' }
+      ],
+      activity: [
+        { who: 'LF', text: 'Lukas Frei issued a one-time token to Anna Keller', when: '14:22' },
+        { who: 'MR', text: 'Marta Rossi registered Elena Schmid (EMP-00413)', when: '13:58' },
+        { who: 'API', text: 'HR sync updated 12 records from SAP SuccessFactors', when: '12:00' },
+        { who: 'MR', text: 'Marta Rossi re-enrolled left index for Anna Keller', when: 'Yesterday' },
+        { who: 'LF', text: 'Lukas Frei deactivated Thomas Wyss', when: '27 Nov' }
+      ],
+      api: [{ k: 'Uptime, 30 days', v: '99.98%' }, { k: 'Requests, 24 h', v: '48.2k' }, { k: 'p95 latency', v: '182 ms' }, { k: 'Error rate', v: '0.04%' }],
+      uptime: Array.from({ length: 30 }, (_, i) => 'flex:1;height:100%;border-radius:2px;background:' + (i === 17 ? '#FDB022' : '#32D583'))
+    };
+  }
+}
+
+return Component;
+})();
+mountScreen('Main');</script>
+</body>
+</html>
